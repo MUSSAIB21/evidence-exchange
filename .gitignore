@@ -1,0 +1,30 @@
+# Local notes
+/private_notes/
+/EXPLAIN_THE_DEMO.md
+/Explain_Evidence_Exchange_Demo.md
+/AGENTS.md
+/PROJECT_CONTEXT.md
+/START_HERE.md
+/research/HISTORICAL_HANDOFF_2026-12-01.md
+/research/HISTORICAL_LITERATURE_REVIEW.md
+/Codex_Context_Pack.zip
+/machine.json
+.env
+.env.*
+*.gguf
+*.zip
+
+# Generated results and exports
+/runs/
+/reports/
+/evidence_exchange_*.html
+/evidence_exchange_*.json
+
+# Python and editor files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.vscode/
+.DS_Store
+Thumbs.db
