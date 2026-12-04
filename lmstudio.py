@@ -6,8 +6,10 @@ import urllib.error
 import urllib.request
 
 BASE_URL = os.environ.get("LM_STUDIO_BASE_URL", "http://127.0.0.1:1234/v1").rstrip("/")
-MODEL = os.environ.get("LM_STUDIO_MODEL", "qwen2.5-3b-instruct")
-OPTIONS = {"temperature": 0, "seed": 7, "max_tokens": 400}
+MODEL = os.environ.get("LM_STUDIO_MODEL", "qwen/qwen3-4b")
+# Chat Completions uses "none"; the native API's "off" is rejected here.
+# Send this on every call rather than relying on LM Studio's chat settings.
+OPTIONS = {"temperature": 0, "seed": 7, "max_tokens": 400, "reasoning_effort": "none"}
 
 
 def request_json(path, payload=None, timeout=300):

@@ -21,7 +21,7 @@
 <aside class="sidebar">
  <div class="brand"><span class="brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="7" height="10" rx="1.5"/><rect x="14" y="10" width="7" height="10" rx="1.5"/><path d="M10 7h6v3M14 17H8v-3"/></svg></span><div><strong>Evidence Exchange</strong><small>Contract review experiment</small></div></div>
  <nav aria-label="Cases"><p class="side-label">Select a case</p><div class="case-list" id="caseList"></div><select id="caseSelect" class="hidden" aria-label="Case"></select></nav>
- <div class="side-footer"><strong>Qwen2.5 · 3B</strong>Python + Ollama<br>Runs locally on your computer</div>
+  <div class="side-footer"><strong>Local chat model</strong>Python + LM Studio<br>Runs locally on your computer</div>
 </aside>
 <main class="main">
  <div class="topbar"><div><h1>Contract review</h1><p>Compare answers with and without shared evidence.</p></div><div class="connection"><span class="dot" id="dot"></span><span id="connection">Checking LM Studio…</span><br><button class="text-button" id="recheck">Check connection</button><span class="mode" id="mode">LM Studio</span><div id="modelControl"><label for="modelSelect">Chat model</label><select id="modelSelect" aria-label="Chat model"><option value="">Select a model</option></select></div></div></div>
@@ -47,7 +47,7 @@
   </div>
   <div id="reference" class="reference hidden"></div>
   <div class="actions" id="actions"><button class="secondary" id="backToCase">Back to case files</button><div class="exports hidden" id="exports"><button class="secondary" id="save" disabled>Save report</button><button class="secondary" id="json" disabled>Download data</button></div></div>
-  <details class="run-details hidden" id="runDetails"><summary>Run details</summary><p>Qwen2.5 3B · temperature 0 · four sequential calls</p><div class="detail-line"><span>A alone · 1 call</span><span class="metrics" id="stats-alone">—</span></div><div class="detail-line"><span>B selects, A answers · 2 calls</span><span class="metrics" id="stats-together">—</span></div><div class="detail-line"><span>All documents · 1 call</span><span class="metrics" id="stats-central">—</span></div><p>Tokens include input and output. Timings include model loading and are not a speed benchmark.</p></details>
+  <details class="run-details hidden" id="runDetails"><summary>Run details</summary><p>Selected chat model · temperature 0 · four sequential calls</p><div class="detail-line"><span>A alone · 1 call</span><span class="metrics" id="stats-alone">—</span></div><div class="detail-line"><span>B selects, A answers · 2 calls</span><span class="metrics" id="stats-together">—</span></div><div class="detail-line"><span>All documents · 1 call</span><span class="metrics" id="stats-central">—</span></div><p>Tokens include input and output. Timings include model loading and are not a speed benchmark.</p></details>
  </section>
  <div class="error hidden" id="error" role="alert"></div>
  <footer class="footer" id="note">Fictional contract cases · Reference checks assess the answer, not legal validity.</footer>

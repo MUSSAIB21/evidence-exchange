@@ -96,6 +96,7 @@ class ServerChecks(unittest.TestCase):
         self.assertEqual(len(MockLMStudio.calls), 12)
         for payload in MockLMStudio.calls:
             self.assertEqual(payload["model"], "test-chat")
+            self.assertEqual(payload["reasoning_effort"], "none")
             self.assertEqual(set(json.loads(payload["messages"][1]["content"])), {"question", "sources"})
         logs = list((app.ROOT / "runs").glob("*.json"))
         self.assertEqual(len(logs), 3)

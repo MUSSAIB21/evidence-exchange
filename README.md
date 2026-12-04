@@ -31,21 +31,31 @@ There are four model calls in total because selecting B's evidence needs its own
 You need Python 3.10 or newer and LM Studio. There are no extra Python packages to install.
 
 1. Download or clone this repository and extract it if needed.
-2. Open LM Studio and load a chat model. Qwen2.5-3B-Instruct in a 4-bit GGUF version is the starting suggestion for a machine with limited memory.
-3. Set the context length in LM Studio to 4096 to start with, if memory allows.
-4. Start the local server from LM Studio's Developer tab.
-5. Double-click `START_WINDOWS.bat`.
-6. Open `http://127.0.0.1:8765`, choose your model and click **Run comparison**.
+2. Once per PC, open LM Studio and download the original **Qwen3-4B Q4_K_M GGUF**: repository `lmstudio-community/Qwen3-4B-GGUF`, file `Qwen3-4B-Q4_K_M.gguf`. You can also import a copy of this file. This is the original Qwen3-4B, not the Instruct-2507 model.
+3. Double-click **`START_WINDOWS.bat`**. It starts LM Studio's local runtime, loads the model with a 4096-token context and parallelism 1, starts the API server, and opens the demo.
+4. Click **Run comparison**. The prepared model is selected automatically.
 
-You can also start it from the project folder:
+The launcher checks the downloaded quantisation and loaded settings. It reuses a correctly loaded model and reloads the selected idle model if its context or parallelism differs. Other models are left loaded. A missing model or failed command produces a visible error; the launcher does not download a substitute or generate sample answers. Startup makes no inference calls.
+
+The launcher was developed with LM Studio 0.4.29+2 and its `lms` CLI. It normally finds the CLI under your user folder at `.lmstudio/bin/lms.exe`, or on `PATH`. If needed, set `LM_STUDIO_CLI` to its full path. Python and LM Studio still need to be installed on each PC; no Python packages are required.
+
+To prepare LM Studio without opening the demo:
+
+```powershell
+py -X utf8 start.py --prepare-only
+```
+
+For a manually managed server, you can still start the application directly:
 
 ```powershell
 py -X utf8 app.py
 ```
 
-Keep LM Studio and the terminal open during a run. On Linux or macOS, use `python3 app.py`.
+Keep the demo terminal and LM Studio runtime running during a comparison. Closing the demo does not unload the model or stop LM Studio's server. On Linux or macOS, configure LM Studio manually and use `python3 app.py`.
 
-The default LM Studio address is `http://127.0.0.1:1234/v1`. If you use another port, set `LM_STUDIO_BASE_URL` before starting Python. If your server requires authentication, set `LM_STUDIO_API_KEY` locally. The program reads environment variables, not a `.env` file.
+The default LM Studio address is `http://127.0.0.1:1234/v1`. If you use another local port, set `LM_STUDIO_BASE_URL` before starting Python. For remote servers, start `app.py` directly; the launcher only manages local HTTP servers. If your server requires authentication, set `LM_STUDIO_API_KEY` locally. The program reads environment variables, not a `.env` file.
+
+The default model identifier is `qwen/qwen3-4b`. You can set `LM_STUDIO_MODEL` to another downloaded model key shown by `lms ls --json`; it must support the required structured responses. Every inference request explicitly sends temperature 0, seed 7, maximum output 400 tokens and `reasoning_effort: "none"`. These API settings do not depend on LM Studio's chat interface. Other model/runtime combinations need their own inference check.
 
 Choose a chat model rather than an embedding model. A model appearing in the list does not always mean it is loaded. GPU settings are managed in LM Studio; the Python code is the same on AMD, NVIDIA and CPU setups.
 
@@ -65,6 +75,7 @@ Optional hardware and model settings can be recorded using `machine.example.json
 |---|---|
 | `agents.py` | Builds the prompts and runs the four calls |
 | `lmstudio.py` | Connects to LM Studio and lists models |
+| `start.py`, `START_WINDOWS.bat` | Prepare local LM Studio and start the application |
 | `app.py` | Runs the local server and saves results |
 | `index.html` | Contains the interface |
 | `cases.json` | Holds the fictional examples |
