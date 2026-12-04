@@ -57,13 +57,7 @@ Runs are saved as JSON in `runs/`. You can also download the data or save an HTM
 
 `PREVIEW.html` is only an illustration with handwritten sample answers. It does not run a model.
 
-### Do I need machine.json?
-
-No. `machine.example.json` is just a template for recording which computer, model file and LM Studio settings were used.
-
-You can leave it alone for normal demos. Without `machine.json`, the app still runs and saves answers, timings, token counts when available, and generation settings. It simply has no extra hardware notes.
-
-For later experiments across different computers, copy the template to `machine.json` and fill it in. It records settings; it does not change them. That file is excluded from Git.
+Optional hardware and model settings can be recorded using `machine.example.json`.
 
 ## Main files
 
