@@ -1,0 +1,14 @@
+{
+  "priority_after": {
+    "days": "60",
+    "reason": "Both conditions match: Northstar is Priority and 15 July is after 1 July."
+  },
+  "priority_before": {
+    "days": "30",
+    "reason": "The amendment is not yet effective on 15 June."
+  },
+  "standard_after": {
+    "days": "30",
+    "reason": "The amendment changes the period only for Priority customers; Northstar is Standard."
+  }
+}

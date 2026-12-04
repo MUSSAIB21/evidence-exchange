@@ -1,0 +1,11 @@
+{
+  "computer_label": "Fill in a non-personal label, such as university-pc-1",
+  "cpu": "Not recorded",
+  "gpu": "Not recorded",
+  "ram_gb": "Not recorded",
+  "lm_studio_version": "Not recorded",
+  "runtime_and_version": "Not recorded",
+  "model_file_and_quantization": "Not recorded",
+  "context_length": "Not recorded",
+  "gpu_offload": "Not recorded"
+}

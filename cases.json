@@ -1,0 +1,86 @@
+[
+  {
+    "id": "priority_after",
+    "title": "01 \u00b7 Priority, after the amendment",
+    "customer": "Northstar",
+    "tier": "Priority",
+    "date": "15 July 2026",
+    "focus": "An amendment can change the original answer.",
+    "question": "Northstar is a Priority customer. What cancellation notice period applies to Northstar on 15 July 2026?",
+    "agent_a": [
+      {
+        "id": "A1",
+        "title": "Original agreement \u00b7 Clause 4",
+        "text": "The notice period for cancellation is 30 days for all customer tiers, unless an applicable amendment changes this period."
+      }
+    ],
+    "agent_b": [
+      {
+        "id": "B1",
+        "title": "Amendment 1 \u00b7 Effective 1 July 2026",
+        "text": "Effective 1 July 2026, the cancellation notice period in Clause 4 becomes 60 days for Priority customers only. For Standard customers, and for dates before 1 July 2026, the original notice period remains unchanged."
+      },
+      {
+        "id": "B2",
+        "title": "Billing update \u00b7 Effective 1 July 2026",
+        "text": "From 1 July 2026, all customers receive invoices by email. This update does not change cancellation notice periods."
+      }
+    ]
+  },
+  {
+    "id": "priority_before",
+    "title": "02 \u00b7 Priority, before the amendment",
+    "customer": "Northstar",
+    "tier": "Priority",
+    "date": "15 June 2026",
+    "focus": "A newer document is not automatically applicable.",
+    "question": "Northstar is a Priority customer. What cancellation notice period applies to Northstar on 15 June 2026?",
+    "agent_a": [
+      {
+        "id": "A1",
+        "title": "Original agreement \u00b7 Clause 4",
+        "text": "The notice period for cancellation is 30 days for all customer tiers, unless an applicable amendment changes this period."
+      }
+    ],
+    "agent_b": [
+      {
+        "id": "B1",
+        "title": "Amendment 1 \u00b7 Effective 1 July 2026",
+        "text": "Effective 1 July 2026, the cancellation notice period in Clause 4 becomes 60 days for Priority customers only. For Standard customers, and for dates before 1 July 2026, the original notice period remains unchanged."
+      },
+      {
+        "id": "B2",
+        "title": "Billing update \u00b7 Effective 1 July 2026",
+        "text": "From 1 July 2026, all customers receive invoices by email. This update does not change cancellation notice periods."
+      }
+    ]
+  },
+  {
+    "id": "standard_after",
+    "title": "03 \u00b7 Standard, after the amendment",
+    "customer": "Northstar",
+    "tier": "Standard",
+    "date": "15 July 2026",
+    "focus": "The date matches, but the customer tier does not.",
+    "question": "Northstar is a Standard customer. What cancellation notice period applies to Northstar on 15 July 2026?",
+    "agent_a": [
+      {
+        "id": "A1",
+        "title": "Original agreement \u00b7 Clause 4",
+        "text": "The notice period for cancellation is 30 days for all customer tiers, unless an applicable amendment changes this period."
+      }
+    ],
+    "agent_b": [
+      {
+        "id": "B1",
+        "title": "Amendment 1 \u00b7 Effective 1 July 2026",
+        "text": "Effective 1 July 2026, the cancellation notice period in Clause 4 becomes 60 days for Priority customers only. For Standard customers, and for dates before 1 July 2026, the original notice period remains unchanged."
+      },
+      {
+        "id": "B2",
+        "title": "Billing update \u00b7 Effective 1 July 2026",
+        "text": "From 1 July 2026, all customers receive invoices by email. This update does not change cancellation notice periods."
+      }
+    ]
+  }
+]
